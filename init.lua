@@ -172,10 +172,9 @@ require("blink.cmp").setup({
 	},
 	keymap = {
 		preset = "none",
-
 		["<Up>"] = { "select_prev", "fallback" },
 		["<Down>"] = { "select_next", "fallback" },
-		["<C-x><C-o>"] = { "show", "show_documentation", "hide_documentation" },
+		["<M-Esc>"] = { "show", "show_documentation", "hide_documentation" },
 		["<CR>"] = { "accept", "fallback" },
 		["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
 		["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
