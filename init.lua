@@ -133,6 +133,26 @@ vim.pack.add({
 require("dracula").setup({
 	transparent_bg = false, -- поставьте true, если хотите прозрачный фон под Alacritty
 	italic_comment = true,
+	overrides = function(colors)
+		return {
+			DiffAdd = { bg = "#253b2b", fg = "NONE" },
+			DiffDelete = { bg = "#3c2329", fg = "NONE" },
+			DiffChange = { bg = "#2a2c3c", fg = "NONE" },
+			DiffText = { bg = "#3d4059", fg = "NONE", bold = true },
+
+			DiffviewDiffAddAsDelete = { bg = "#3c2329", fg = "NONE" },
+			DiffviewDiffDeleteDim = { fg = colors.comment },
+			DiffviewFilePanelTitle = { fg = colors.purple, bold = true },
+			DiffviewFilePanelCounter = { fg = colors.pink, bold = true },
+			DiffviewFilePanelFileName = { fg = colors.fg },
+			DiffviewFilePanelPath = { fg = colors.comment },
+			DiffviewFilePanelInsertions = { fg = colors.green },
+			DiffviewFilePanelDeletions = { fg = colors.red },
+			DiffviewStatusAdded = { fg = colors.green },
+			DiffviewStatusModified = { fg = colors.orange },
+			DiffviewStatusDeleted = { fg = colors.red },
+		}
+	end,
 })
 vim.cmd.colorscheme("dracula")
 
