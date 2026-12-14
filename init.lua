@@ -35,7 +35,6 @@ function _G.MinimalGitBranch()
 	return branch and branch ~= "" and (" " .. branch) or ""
 end
 
-o.statusline = "%f %m %r %{v:lua.MinimalGitBranch()} %=%l:%c %P"
 o.winborder = "rounded"
 
 vim.diagnostic.config({
@@ -110,7 +109,8 @@ local function gh(user_repo)
 end
 
 vim.pack.add({
-	{ src = gh("folke/tokyonight.nvim") },
+	{ src = gh("Mofiqul/dracula.nvim") },
+	"https://github.com/nvim-lualine/lualine.nvim",
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 	{ src = gh("neovim/nvim-lspconfig") },
 	{ src = gh("echasnovski/mini.pairs") },
@@ -130,10 +130,29 @@ vim.pack.add({
 	{ src = gh("lewis6991/gitsigns.nvim") },
 })
 
-require("tokyonight").setup({
-	style = "night",
+require("dracula").setup({
+	transparent_bg = false, -- поставьте true, если хотите прозрачный фон под Alacritty
+	italic_comment = true,
 })
-vim.cmd.colorscheme("tokyonight")
+vim.cmd.colorscheme("dracula")
+
+require("lualine").setup({
+	options = {
+		theme = "dracula",
+		icons_enabled = true,
+		component_separators = { left = "", right = "" },
+		section_separators = { left = "", right = "" },
+		globalstatus = true,
+	},
+	sections = {
+		lualine_a = { "mode" },
+		lualine_b = { "branch", "diff", "diagnostics" },
+		lualine_c = { "filename" },
+		lualine_x = { "filetype" },
+		lualine_y = { "progress" },
+		lualine_z = { "location" },
+	},
+})
 
 require("render-markdown").setup({})
 
@@ -167,7 +186,11 @@ require("blink.cmp").setup({
 		},
 		completion = {
 			list = { selection = { preselect = false, auto_insert = true } },
-			menu = { auto_show = function() return vim.fn.getcmdtype() == ":" end },
+			menu = {
+				auto_show = function()
+					return vim.fn.getcmdtype() == ":"
+				end,
+			},
 		},
 	},
 	keymap = {
@@ -378,7 +401,10 @@ if servers then
 		vim.lsp.enable(servers)
 	end
 else
-	vim.notify("Unknown NVIM_LSP profile: " .. lsp_profile .. ". Use all, rust, react or none. LSP disabled.", vim.log.levels.WARN)
+	vim.notify(
+		"Unknown NVIM_LSP profile: " .. lsp_profile .. ". Use all, rust, react or none. LSP disabled.",
+		vim.log.levels.WARN
+	)
 end
 
 require("snacks").setup({
@@ -515,7 +541,10 @@ local function eslint_fix_all(bufnr)
 			} },
 		}, 3000, bufnr)
 		if not response or response.err then
-			vim.notify("ESLint fix-all failed: " .. vim.inspect(err or (response and response.err)), vim.log.levels.WARN)
+			vim.notify(
+				"ESLint fix-all failed: " .. vim.inspect(err or (response and response.err)),
+				vim.log.levels.WARN
+			)
 		end
 	end
 end
